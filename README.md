@@ -20,7 +20,7 @@ Reviewers and verifiers do not inherit the main session's model.
 | Who | Model | Where to change it |
 | --- | --- | --- |
 | Reviewers, verifiers | Opus 5.5 | `model:` in `agents/cruel-reviewer.md`, plus the mentions in `SKILL.md` |
-| Main session, for the turn you type `/cruel-feedback` | Fable 5.2 | `model:` in `skills/cruel-feedback/SKILL.md`, plus the mentions there |
+| Main session | whatever you use | `/model` |
 
 For one run only: `--reviewer-model opus|sonnet|haiku|fable`.
 
