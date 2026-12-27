@@ -2,7 +2,6 @@
 name: cruel-feedback
 description: "Independent multi-reviewer review of documents and texts (change lists, client mails, specs, concepts, plans) by named personas such as pm, dev, bio, reader, decider, interviewee, legal, and on explicit request of a code branch before a PR. Use when the user names reviewers or personas ('review this with pm and bio', 'have reviewers look at this', 'let a reader check the mail'), asks for 'cruel feedback', or says in German 'lass pm und dev drüberschauen', 'reviewe das mit mehreren Rollen', 'Gegenlesen lassen'. Code mode only via '/cruel-feedback code'; an ordinary 'review this PR' or 'review my diff' belongs to /code-review."
 version: 1.2.0
-model: claude-fable-5-2
 user-invocable: true
 argument-hint: "[code [base]] [reviewers…] [as <artifact>] [low|medium|high] [--light] [--task \"…\"] [--reviewer-model <model>] [file…]"
 ---
@@ -24,9 +23,9 @@ Independent reviewers read the material on their own, report findings with evide
 
 ## Models
 
-Defaults: **orchestrator Fable 5.2, reviewers and verifiers Opus 5.5.** The reviewers' model does not follow the orchestrator's.
+Defaults: **orchestrator = the model of your session, reviewers and verifiers Opus 5.5.** The reviewers' model does not follow the orchestrator's.
 
-- **Orchestrator** (the main session that runs this skill): the skill is written for Fable 5.2. The frontmatter (`model: claude-fable-5-2`) switches to it for the turn in which the user types `/cruel-feedback`; when you start the skill yourself, and in later turns of the same run (after an OK gate, after "fix"), the session keeps its own model. If you are not Fable 5.2, say so in the pre-run block and carry on; never stop a run for it.
+- **Orchestrator** (the main session that runs this skill): keeps the model the user chose. The skill does not switch it: a `model:` line in the frontmatter makes `/cruel-feedback` fail on accounts without access to that model.
 - **Reviewers and verifiers:** Opus 5.5, pinned in the agent file (`~/.claude/agents/cruel-reviewer.md`, `model: claude-opus-5-5`). Launch them **without** a `model` argument on the Agent call, so the pin applies.
 - **Only when the user says otherwise** for this run (`--reviewer-model <opus|sonnet|haiku|fable>`, or in words: "use sonnet for the reviewers"): pass that alias as `model` on every Agent call of the run, including retries, split instances and verifiers, and name it in the pre-run block and the manifest line. Never change the reviewer model on your own, e.g. to save tokens or time.
 - **Not set by this skill:** the built-ins in code mode (`/code-review`, `/security-review`) run in the main session and pick the models of their own subagents.
@@ -59,13 +58,13 @@ Before any agent starts, print one block:
 ```
 Mode: documents · Target: … · Sources: … · Artifact: mail
 Reviewers: reader (picked by me) · Run: panel · Tier: medium (client-facing mail)
-Models: orchestrator fable 5.2 · reviewers opus 5.5
+Models: orchestrator opus 5.6 · reviewers opus 5.5
 Givens: "Zahlung bleibt unverändert" (user, 17.11)
 Not reviewed: .env
 Estimate: ~60–90k tokens, ~3 min
 ```
 
-The Models line names what actually runs: your own model, with "(written for fable 5.2)" behind it if it is another one, and the reviewer model, with "(set by you)" behind it if the user changed it.
+The Models line names what actually runs: your own model, and the reviewer model, with "(set by you)" behind it if the user changed it.
 
 Wait for an OK only when you picked the reviewers yourself, the tier is high, or a needed input is missing. Otherwise start right away.
 
