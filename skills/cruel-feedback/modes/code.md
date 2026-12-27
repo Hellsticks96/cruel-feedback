@@ -56,7 +56,7 @@ Find the project's test, lint, typecheck and build commands (package.json script
 ## 6. Verify
 
 - First sort the built-ins' findings (they come without severity): a finding whose line or cause is not in the changed lines of `diff.patch` is **Pre-existing** and never blocks "Ready for PR"; one that rests on estimates or style is a **Nit**; the rest are Important candidates for the steps below.
-- High tier: launch one `cruel-reviewer` with `roles/verifier.md` for each Important finding that only one reviewer raised or that is marked Suspected, with the finding plus the paths it needs; all verifiers in one message. The verifier's job is to disprove it. Important findings that two reviewers raised independently and both mark Verified skip the verifier and are checked by you like at the other tiers.
+- High tier: launch one `cruel-reviewer` with `roles/verifier.md` for each Important finding (after merging duplicates), no matter how many reviewers raised it or whether they mark it Verified, with the finding plus the paths it needs; all verifiers in one message. The verifier's job is to disprove it. Agreement never replaces the verifier: the reviewers share a model and can share a mistake. Do not tell the verifier how many reviewers raised the finding.
 - Severity that rests on a judgment call (the task is silent, the repo has evidence both ways, or reviewer and verifier disagree on Important vs Nit) is not decided here: the finding goes under "decisions you need to make" with both readings.
 - All tiers: check each remaining Important finding yourself against the snapshot before it goes into the report. Rejected findings go into the report with the reason. Nits are reported as-is, at most 3.
 

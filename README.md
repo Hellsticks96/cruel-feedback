@@ -24,6 +24,16 @@ Reviewers and verifiers do not inherit the main session's model.
 
 For one run only: `--reviewer-model opus|sonnet|haiku|fable`.
 
+## Light or panel
+
+A panel starts one agent per role. `--light` lets one agent cover all roles, for about the cost of a single reviewer: good for short internal documents. Contracts, code repos as sources and very large documents always get a panel.
+
+A second review of the same document in the same session remembers what you already decided and does not raise it again.
+
+## Requirements
+
+Git Bash on Windows (comes with Git). Word files need Python 3 or pandoc.
+
 ## Reviewers
 
 | Reviewer | Reads as | Best for |
